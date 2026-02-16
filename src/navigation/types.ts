@@ -10,4 +10,9 @@ export type RootStackParamList = {
   CustomHookAppState: undefined;
   CustomHookBackButton: undefined;
   ContextDemo: undefined;
+  ProductList: undefined;
+  ProductDetail: { productId: number };
+  MultiAPIDemo: undefined;
+  UnifiedAPIDemo: undefined;
+  ConditionalHookDemo: undefined;
 };

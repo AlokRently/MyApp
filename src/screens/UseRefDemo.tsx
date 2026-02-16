@@ -19,10 +19,10 @@ const UseRefDemo: React.FC = () => {
 
   // ✅ useRef for mutable value (doesn't cause re-render)
   const renderCount = useRef(0);
-  const previousCount = useRef<number>();
+  const previousCount = useRef<number | undefined>(undefined);
 
   // ✅ useRef for timer IDs
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [isRunning, setIsRunning] = useState(false);
   const [timer, setTimer] = useState(0);
 
@@ -129,7 +129,7 @@ const UseRefDemo: React.FC = () => {
               const renderCount = useRef(0);{'\n'}
               renderCount.current += 1;  // No re-render!
 {'\n\n'}
-              // Unlike useState:{'\n'}
+              {`// Unlike useState:\n`}
               const [count, setCount] = useState(0);{'\n'}
               setCount(count + 1);  // Triggers re-render
             </Text>
